@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor Shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),
+url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600');
+background-size:cover;
+background-position:center;
+min-height:100vh;
+color:white;
+}
+
+/* HEADER */
+header{
+background:rgba(0,0,0,.85);
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:2px solid red;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:55px;
+height:55px;
+border-radius:50%;
+background:white;
+padding:5px;
+}
+
+.logo h2{
+color:#ff2d2d;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+}
+
+nav a:hover{
+color:red;
+}
+
+/* LOGIN BOX */
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:60px 20px;
+}
+
+.box{
+width:420px;
+background:rgba(20,20,20,.9);
+padding:30px;
+border-radius:20px;
+border:1px solid red;
+box-shadow:0 0 20px rgba(255,0,0,.4);
+}
+
+.tabs{
+display:flex;
+margin-bottom:20px;
+}
+
+.tabs button{
+flex:1;
+padding:12px;
+border:none;
+cursor:pointer;
+background:#222;
+color:white;
+font-weight:bold;
+}
+
+.active{
+background:red !important;
+}
+
+.box h2{
+text-align:center;
+margin-bottom:20px;
+color:#ff2d2d;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+background:#2b2b2b;
+color:white;
+}
+
+.submit{
+width:100%;
+padding:12px;
+background:red;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
+border-radius:8px;
+}
+
+.submit:hover{
+background:#cc0000;
+}
+
+.qr{
+text-align:center;
+margin-top:20px;
+}
+
+.qr img{
+width:180px;
+background:white;
+padding:8px;
+border-radius:10px;
+}
+
+/* CHATBOT */
+.chat-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:65px;
+height:65px;
+border-radius:50%;
+border:none;
+background:red;
+color:white;
+font-size:28px;
+cursor:pointer;
+}
+
+.chatbox{
+display:none;
+position:fixed;
+right:20px;
+bottom:95px;
+width:340px;
+background:#1b1b1b;
+border:2px solid red;
+border-radius:15px;
+overflow:hidden;
+}
+
+.chat-header{
+background:red;
+padding:10px;
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+}
+
+.chat-body{
+height:250px;
+overflow-y:auto;
+padding:10px;
+}
+
+.chat-input{
+display:flex;
+}
+
+.chat-input input{
+flex:1;
+margin:0;
+border-radius:0;
+}
+
+.chat-input button{
+width:70px;
+background:red;
+border:none;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo"><img src="images/logo1.jpg" width="50" height="50" alt=""/>
+  <h2>TRUNG EM MOTOR SHOP</h2>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html">Trang Chủ</a></li>
+<li><a href="gioithieu.html">Giới Thiệu</a></li>
+<li><a href="danhmucsanpham.html">Danh Mục Sản Phẩm</a></li>
+<li><a href="giohang.html">Giỏ Hàng</a></li>
+<li><a href="lienhe.html">Liên Hệ</a></li>
+<li><a href="login.html">Login</a></li>
+</ul>
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="box">
+
+<div class="tabs">
+<button id="loginBtn" class="active" onclick="showLogin()">
+Đăng Nhập
+</button>
+
+<button id="registerBtn" onclick="showRegister()">
+Đăng Ký
+</button>
+</div>
+
+<h2 id="title">Đăng Nhập</h2>
+
+<div id="nameBox" style="display:none;">
+<input type="text" placeholder="Họ và tên">
+</div>
+
+<input id="username" type="text" placeholder="Tên đăng nhập">
+
+<input id="password" type="password" placeholder="Mật khẩu">
+
+<button class="submit" onclick="submitForm()">
+Xác Nhận
+</button>
+
+<div class="qr">
+<h3>Quét QR</h3>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=MotorShop">
+
+<p>Trung Em Motor Shop QR</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- CHATBOT -->
+
+<button class="chat-btn" onclick="toggleChat()">
+🏍
+</button>
+
+<div class="chatbox" id="chatbox">
+
+<div class="chat-header">
+Motor Bot
+<span onclick="toggleChat()" style="cursor:pointer">✖</span>
+</div>
+
+<div class="chat-body" id="chatBody">
+<div>🏍 Xin chào! Tôi là trợ lý Motor Shop.</div>
+</div>
+
+<div class="chat-input">
+<input type="text" id="msg" placeholder="Nhập tin nhắn...">
+<button onclick="sendMsg()">Gửi</button>
+</div>
+
+</div>
+
+<script>
+
+let mode="login";
+
+let savedUser="admin";
+let savedPass="123456";
+
+function showLogin(){
+mode="login";
+
+document.getElementById("title").innerHTML="Đăng Nhập";
+
+document.getElementById("nameBox").style.display="none";
+
+loginBtn.classList.add("active");
+registerBtn.classList.remove("active");
+}
+
+function showRegister(){
+
+mode="register";
+
+document.getElementById("title").innerHTML="Đăng Ký";
+
+document.getElementById("nameBox").style.display="block";
+
+registerBtn.classList.add("active");
+loginBtn.classList.remove("active");
+}
+
+function submitForm(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(mode==="register"){
+
+savedUser=user;
+savedPass=pass;
+
+alert("✅ Đăng ký thành công!");
+
+showLogin();
+
+}else{
+
+if(user===savedUser && pass===savedPass){
+
+alert("🎉 Đăng nhập thành công!");
+
+}else{
+
+alert("❌ Sai tên đăng nhập hoặc mật khẩu!");
+
+}
+}
+}
+
+function toggleChat(){
+
+let box=document.getElementById("chatbox");
+
+box.style.display=
+box.style.display==="block"
+? "none"
+: "block";
+}
+
+function sendMsg(){
+
+let text=document.getElementById("msg").value;
+
+if(text==="") return;
+
+let body=document.getElementById("chatBody");
+
+body.innerHTML += "<div><b>Bạn:</b> "+text+"</div>";
+
+let rep="🏍 Tôi đang hỗ trợ bạn.";
+
+text=text.toLowerCase();
+
+if(text.includes("xin chào"))
+rep="🏍 Xin chào, chào mừng đến Motor Shop.";
+
+else if(text.includes("xe"))
+rep="🏍 Chúng tôi có Yamaha, Honda, Ducati, BMW, Kawasaki.";
+
+else if(text.includes("giá"))
+rep="🏍 Giá xe từ 80 triệu đến hơn 1 tỷ đồng.";
+
+else if(text.includes("liên hệ"))
+rep="🏍 Hotline: 0909 123 456.";
+
+else if(text.includes("đăng nhập"))
+rep="🏍 Tài khoản mặc định: admin | mật khẩu: 123456.";
+
+else if(text.includes("khuyến mãi"))
+rep="🏍 Đang giảm giá tới 10% trong tháng này.";
+
+else if(text.includes("giỏ hàng"))
+rep="🏍 Bạn có thể xem giỏ hàng ở menu phía trên.";
+
+body.innerHTML += "<div>"+rep+"</div>";
+
+body.scrollTop=body.scrollHeight;
+
+document.getElementById("msg").value="";
+}
+
+</script>
+
+</body>
+</html>

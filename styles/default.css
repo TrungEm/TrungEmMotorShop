@@ -1,0 +1,343 @@
+@charset "utf-8";
+/* CSS Document */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#000;
+    color:white;
+}
+
+/*================ HEADER ================*/
+
+header{
+    width:100%;
+    background:#000;
+    border-bottom:2px solid red;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo h1{
+    color:red;
+    font-size:55px;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:25px;
+    font-weight:bold;
+    transition:.3s;
+    position:relative;
+}
+
+nav a:hover{
+    color:red;
+}
+
+#cart-count{
+    position:absolute;
+    top:-10px;
+    right:-15px;
+    background:red;
+    color:white;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    font-size:13px;
+}
+
+/*================ BANNER ================*/
+
+.banner{
+    width:100%;
+    height:700px;
+    position:relative;
+    overflow:hidden;
+}
+
+.banner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.banner-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+.banner-text h2{
+    color:red;
+    font-size:90px;
+}
+
+.banner-text p{
+    font-size:40px;
+}
+
+/*================ TITLE ================*/
+
+.title{
+    text-align:center;
+    color:red;
+    font-size:70px;
+    margin:40px 0;
+}
+
+/*================ PRODUCTS ================*/
+
+.products{
+    width:95%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:30px;
+    padding-bottom:50px;
+}
+
+.card{
+    background:#111;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(255,255,255,.2);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card h2{
+    color:red;
+    text-align:center;
+    margin:20px 0;
+}
+
+.card h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.button{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    padding:20px;
+}
+
+.button button{
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:8px;
+    padding:12px 20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.detail{
+    background:red;
+}
+
+.buy{
+    background:green;
+}
+
+.cart{
+    background:orange;
+}
+
+.button button:hover{
+    opacity:.8;
+}
+
+/*================ MODAL ================*/
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.modal-content{
+    width:650px;
+    background:white;
+    color:black;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    position:relative;
+}
+
+.modal-content img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.modal-content h2{
+    color:red;
+    margin-bottom:15px;
+}
+
+.modal-content h3{
+    margin-bottom:20px;
+}
+
+.modal-content p{
+    line-height:30px;
+    font-size:20px;
+}
+
+.close{
+    position:absolute;
+    top:10px;
+    right:20px;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/*================ CHATBOT ================*/
+
+.chat-box{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:350px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 15px rgba(0,0,0,.4);
+}
+
+.chat-header{
+    background:red;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.chat-body{
+    height:280px;
+    overflow-y:auto;
+    padding:15px;
+    color:black;
+    background:#eee;
+}
+
+.bot{
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.user{
+    background:#d0ffd0;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+    text-align:right;
+}
+
+.chat-footer{
+    display:flex;
+}
+
+.chat-footer input{
+    flex:1;
+    border:none;
+    padding:15px;
+    outline:none;
+}
+
+.chat-footer button{
+    width:90px;
+    border:none;
+    background:red;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.chat-footer button:hover{
+    background:#c40000;
+}
+
+/*================ RESPONSIVE ================*/
+
+@media(max-width:900px){
+
+header{
+    flex-direction:column;
+    gap:20px;
+}
+
+.logo h1{
+    font-size:40px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.banner{
+    height:500px;
+}
+
+.banner-text h2{
+    font-size:50px;
+}
+
+.banner-text p{
+    font-size:25px;
+}
+
+.title{
+    font-size:45px;
+}
+
+.chat-box{
+    width:300px;
+}
+
+}

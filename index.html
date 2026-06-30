@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUNGEM MOTOR RACING</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+}
+
+/* HEADER */
+
+header{
+background:#000;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+border-bottom:3px solid red;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:60px;
+height:60px;
+border-radius:50%;
+}
+
+.logo h2{
+color:red;
+font-size:35px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav ul li a:hover{
+color:red;
+}
+
+/* ĐẾM TRUY CẬP */
+
+.counter{
+background:#222;
+color:white;
+text-align:center;
+padding:10px;
+font-size:20px;
+}
+
+/* BANNER */
+
+.banner{
+height:500px;
+background:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.banner::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.55);
+}
+
+.banner-content{
+position:relative;
+text-align:center;
+color:white;
+}
+
+.banner-content h1{
+font-size:80px;
+color:red;
+text-shadow:0 0 20px red;
+}
+
+.banner-content p{
+font-size:28px;
+margin-top:10px;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:15px 35px;
+background:red;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+}
+
+/* SẢN PHẨM */
+
+.products{
+padding:50px;
+text-align:center;
+color:white;
+}
+
+.products h2{
+margin-bottom:30px;
+font-size:40px;
+color:red;
+}
+
+.card-container{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#222;
+padding:15px;
+border-radius:10px;
+width:280px;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.price{
+color:red;
+font-size:22px;
+font-weight:bold;
+}
+
+/* CHATBOT */
+
+.chat-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:70px;
+height:70px;
+background:red;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+cursor:pointer;
+}
+
+.chat-box{
+display:none;
+position:fixed;
+right:20px;
+bottom:100px;
+width:380px;
+height:500px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+.chat-header{
+background:red;
+color:white;
+padding:15px;
+font-weight:bold;
+}
+
+.chat-body{
+height:380px;
+overflow-y:auto;
+padding:10px;
+}
+
+.bot{
+background:#eee;
+padding:10px;
+margin:5px;
+border-radius:8px;
+}
+
+.user{
+background:#ffd9d9;
+padding:10px;
+margin:5px;
+border-radius:8px;
+text-align:right;
+}
+
+.chat-input{
+display:flex;
+}
+
+.chat-input input{
+flex:1;
+padding:10px;
+}
+
+.chat-input button{
+background:red;
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+}
+
+footer{
+background:#000;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo"><img src="images/logo1.jpg" width="50" height="50" alt=""/>
+  <h2>TRUNGEM MOTOR</h2>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html">Trang Chủ</a></li>
+<li><a href="gioithieu.html">Giới thiệu</a></li>
+<li><a href="danhmucsanpham.html">Danh mục sản phẩm</a></li>
+<li><a href="giohang.html">Giỏ hàng</a></li>
+<li><a href="lienhe.html">Liên Hệ</a></li>
+<li><a href="login.html">Login</a></li>
+
+</ul>
+</nav>
+
+</header>
+
+<div class="counter">
+👥 Lượt truy cập: <span id="visitCount"></span>
+</div>
+
+<section class="banner">
+<div class="banner-content">
+<h1>MOTOR RACING SHOP</h1>
+<p>🏍 Tốc Độ - Đam Mê - Chinh Phục Đường Đua</p>
+</div>
+</section>
+
+<section class="products">
+
+<h2>CÁC HÃNG XE NỔI BẬT CỦA SHOP</h2>
+
+<div class="card-container">
+
+<div class="card"><img src="images/anhnenhonda.jpg" width="100" height="500" alt=""/>
+  <h3>Honda</h3>
+</div>
+
+	<div class="card"><img src="images/anhnenkawasaki.jpg" width="100" height="500" alt=""/>
+	  <h3>Kawasaki </h3>
+	</div>
+	
+<div class="card"><img src="images/anh nen.jpg" width="100" height="500" alt=""/>
+  <h3>Yamaha</h3>
+</div>
+
+<div class="card"><img src="images/anh nen2.jpg" width="100" height="500" alt=""/>
+  <h3>BMW</h3>
+</div>
+
+</div>
+
+</section>
+
+<div class="chat-btn" onclick="toggleChat()">🏍</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="chat-header">
+🏍 MOTOR RACING AI BOT
+</div>
+
+<div class="chat-body" id="chatBody">
+
+<div class="bot">
+Xin chào 👋<br><br>
+Tôi có thể tư vấn:
+<br>🏁 MotoGP
+<br>🏍 Xe đua
+<br>⚡ Tốc độ
+<br>💰 Giá xe
+<br>🔧 Bảo dưỡng
+<br>🛠 Độ xe
+</div>
+
+</div>
+
+<div class="chat-input">
+<input type="text" id="message">
+<button onclick="sendMessage()">Gửi</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 TRUNGEM MOTOR RACING
+</footer>
+
+<script>
+
+/* ĐẾM TRUY CẬP */
+
+let visit=localStorage.getItem("visit");
+
+if(visit==null){
+visit=1;
+}else{
+visit=parseInt(visit)+1;
+}
+
+localStorage.setItem("visit",visit);
+document.getElementById("visitCount").innerHTML=visit;
+
+/* CHATBOT */
+
+function toggleChat(){
+let box=document.getElementById("chatBox");
+box.style.display=
+box.style.display==="block"?"none":"block";
+}
+
+function sendMessage(){
+
+let input=document.getElementById("message");
+let text=input.value.toLowerCase();
+
+if(text=="") return;
+
+let body=document.getElementById("chatBody");
+
+body.innerHTML+=`<div class="user">${text}</div>`;
+
+let reply="";
+
+if(text.includes("motogp"))
+reply="🏁 MotoGP là giải đua xe mô tô lớn nhất thế giới.";
+
+else if(text.includes("xe đua"))
+reply="🏍 Yamaha R1, Ducati V4, BMW S1000RR và Kawasaki H2R là những mẫu xe đua nổi tiếng.";
+
+else if(text.includes("tốc độ"))
+reply="⚡ Kawasaki H2R có thể đạt tốc độ trên 400 km/h.";
+
+else if(text.includes("giá"))
+reply="💰 Xe đua có giá từ 200 triệu đến hơn 2 tỷ đồng.";
+
+else if(text.includes("độ xe"))
+reply="🛠 Có thể độ pô Akrapovic, ECU, phanh Brembo và phuộc Ohlins.";
+
+else if(text.includes("bảo dưỡng"))
+reply="🔧 Thay nhớt định kỳ và kiểm tra lốp sau mỗi chuyến đi.";
+
+else
+reply="🤖 Hãy hỏi tôi về MotoGP, xe đua, tốc độ hoặc giá xe.";
+
+setTimeout(()=>{
+body.innerHTML+=`<div class="bot">${reply}</div>`;
+body.scrollTop=body.scrollHeight;
+},500);
+
+input.value="";
+}
+
+</script>
+
+</body>
+</html>

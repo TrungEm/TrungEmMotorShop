@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTOR RACING SHOP</title>
+<link href="styles/sanpham.css" type="text/css" rel="stylesheet">
+<script src="scpirts/sanpham.js" defer></script>
+
+</head>
+<body>
+
+<header>
+<img src="images/logo1.jpg" width="50" height="50" alt=""/>
+<nav>
+  <ul>
+  <li><a href="index.html">Trang Chủ</a></li>
+  <li><a href="gioithieu.html">Giới Thiệu</a></li>
+  <li><a href="danhmucsanpham.html">Danh Mục Sản Phẩm</a></li>
+  <div class="cart">
+  <li><a href="giohang.html">Giỏ Hàng</a></li>
+  <div class="badge" id="badge">0</div>
+  </div>
+  <li><a href="lienhe.html">Liên Hệ</a></li>
+  <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+
+</header>
+
+<div class="banner">
+<h1>TRUNG EM RACING SHOP</h1>
+</div>
+
+<section>
+<h2 class="title">Danh Mục Sản Phẩm</h2>
+
+<div class="products">
+
+<div class="card"><img src="images/xe xanh.jpg" width="200" height="500" alt=""/>
+  <div class="card-content">
+  <h3>Yamaha MT-03 Model Year 2020:</h3>
+<p class="price">300.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Yamaha MT-03 Model Year 2020',
+300000000,
+'images/xe xanh.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Yamaha MT-03 Model Year 2020',
+'images/xe xanh.jpg',
+'Yamaha MT-03, một mẫu naked bike tầm trung thuộc dòng Hyper Naked của Yamaha với biệt danh Kỵ sĩ bóng đêm (Dark Knight).Sức mạnh đến từ động cơ 321cc, đi kèm phuộc trước hành trình ngược (upside-down) và hệ thống phanh ABS tiêu chuẩn để tăng độ an toàn.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Yamaha MT-03 Model Year 2020',
+300000000,
+'images/xe xanh.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/xe do.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Yamaha R1 2026 YZF-R1M</h3>
+<p class="price">520.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Yamaha R1 2026 YZF-R1M',
+520000000,
+'images/xe do.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Yamaha R1 2026 YZF-R1M',
+'images/xe do.jpg',
+'Yamaha R1 2026 YZF-R1M phiên bản đặc biệt 70th Anniversary Edition. Đây là phiên bản được Yamaha ra mắt để kỷ niệm 70 năm thành lập, nổi bật với phối màu trắng - đỏ đặc trưng lấy cảm hứng từ dòng xe đua huyền thoại.Xe trang bị động cơ 4 xi-lanh thẳng hàng, dung tích 998cc thừa hưởng từ công nghệ MotoGP.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Yamaha R1 2026 YZF-R1M',
+520000000,
+'images/xe do.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/kawasaki.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Kawasaki Ninja H2R:</h3>
+<p class="price">1.870.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Kawasaki Ninja H2R',
+1870000000,
+'images/kawasaki.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Kawasaki Ninja H2R',
+'images/kawasaki.jpg',
+'Kawasaki Ninja H2R Carbon, một trong những dòng siêu môtô thương mại mạnh mẽ nhất hiện nay. Đây là biểu tượng của công nghệ và phong cách, nổi bật với động cơ siêu nạp (supercharger) mang lại hiệu suất vượt trội.Xe sử dụng động cơ siêu nạp (supercharged) 998 cc, 4 xi-lanh thẳng hàng, mang lại hiệu suất cực cao.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Kawasaki Ninja H2R',
+1870000000,
+'images/kawasaki.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/xe den.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Yamaha R6 2020</h3>
+<p class="price">590.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Yamaha R6 2020',
+590000000,
+'images/xe den.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Yamaha R6 2020',
+'images/xe den.jpg',
+'Yamaha YZF-R6, một huyền thoại trong phân khúc supersport 600cc, nổi tiếng với biệt danh ngựa hoang nhờ sức mạnh bùng nổ và khả năng vận hành phấn khích. Phiên bản trong ảnh có màu đen nhám (Raven Black/Tech Black), mang phong cách hầm hố và mạnh mẽ.Xe trang bị động cơ 4 xi-lanh thẳng hàng dung tích 599cc.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Yamaha R6 2020',
+590000000,
+'images/xe den.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/XE1.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Kawasaki Vulcan 900 Classic</h3>
+<p class="price">400.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Kawasaki Vulcan 900 Classic',
+400000000,
+'images/XE1.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Kawasaki Vulcan 900 Classic',
+'images/XE1.jpg',
+'Kawasaki Vulcan 900 Classic, một dòng xe Cruiser tầm trung mang phong cách cổ điển đậm chất Mỹ.Xe được trang bị động cơ V-twin 903cc làm mát bằng chất lỏng, mang lại hiệu suất mạnh mẽ cho các chuyến đi đường trường.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Kawasaki Vulcan 900 Classic',
+400000000,
+'images/XE1.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/XE2.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>KTM RC 390</h3>
+<p class="price">150.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'KTM RC 390',
+150000000,
+'images/XE2.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('KTM RC 390',
+'images/XE2.jpg',
+'KTM RC 390, một mẫu mô tô phân khối lớn thuộc dòng sportbike tầm trung của hãng xe Áo.Phiên bản trong ảnh được trang bị động cơ xy-lanh đơn, dung tích 373,3 cc, sản sinh công suất khoảng 43,5 mã lực.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'KTM RC 390',
+150000000,
+'images/XE2.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/XE3.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Benelli 502C</h3>
+<p class="price">150.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Benelli 502C',
+150000000,
+'images/XE3.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Benelli 502C',
+'images/XE3.jpg',
+'Benelli 502C, một dòng xe mô tô cruiser đô thị mang phong cách thiết kế hiện đại, thường được ví như một phiên bản thu nhỏ của dòng Ducati XDiavel khét tiếng.Xe sở hữu khối động cơ 2 xi-lanh, dung tích 499cc, sản sinh công suất tối đa khoảng 47 mã lực.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Benelli 502C',
+150000000,
+'images/XE3.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/XE4.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>GPX Gentleman 200</h3>
+<p class="price">89.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'GPX Gentleman 200',
+89000000,
+'images/XE4.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('GPX Gentleman 200',
+'images/XE4.jpg',
+'GPX Legend Gentleman 200, một mẫu mô tô mang phong cách Cafe Racer tân cổ điển đến từ thương hiệu GPX của Thái Lan. Mẫu xe này gây ấn tượng bởi sự kết hợp hài hòa giữa nét hoài cổ truyền thống và các chi tiết hiện đại.Xe trang bị động cơ 1 xy-lanh, 4 thì, dung tích 197cc, làm mát bằng không khí và dầu.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'GPX Gentleman 200',
+89000000,
+'images/XE4.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/xe5.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>BMW S1000RR</h3>
+<p class="price">758.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'images/xe5.jpg',
+758000000,
+'images/xe5.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('BMW S1000RR',
+'images/xe5.jpg',
+'BMW S1000RR, một mẫu siêu mô tô (superbike) đầu bảng của BMW Motorrad. Dựa trên thiết kế đèn pha và bộ quây đặc trưng, đây là thế hệ thứ hai (thường được gọi là đời 2015-2018 tại Việt Nam).Xe được trang bị động cơ 999cc 4 xi-lanh thẳng hàng, công suất khoảng 199 mã lực ở các đời xe tương ứng.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'BMW S1000RR',
+758000000,
+'images/xe5.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/XE6.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Honda CBR600RR</h3>
+<p class="price">280.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Honda CBR600RR',
+280000000,
+'images/XE6.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Honda CBR600RR',
+'images/XE6.jpg',
+'Honda CBR600RR, cụ thể là thế hệ đầu tiên được sản xuất trong khoảng năm 2003 - 2004. Đây là dòng xe supersport tầm trung huyền thoại, được phát triển dựa trên nền tảng công nghệ và thiết kế từ mẫu xe đua MotoGP nổi tiếng của Honda là RC211V.Xe được trang bị động cơ 4 xy-lanh thẳng hàng, dung tích 599cc, kết hợp với hệ thống phun xăng điện tử DSFI.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Honda CBR600RR',
+280000000,
+'images/XE6.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/XE7.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Harley-Davidson Iron 883</h3>
+<p class="price">364.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Harley-Davidson Iron 883',
+364000000,
+'images/XE7.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Harley-Davidson Iron 883',
+'images/XE7.jpg',
+'Harley-Davidson Iron 883, một trong những mẫu xe nổi tiếng nhất thuộc dòng Sportster của hãng xe Mỹ. Xe được ưa chuộng nhờ phong cách Dark Custom tối giản, mạnh mẽ với các chi tiết được sơn đen mờ thay vì mạ chrome bóng loáng.Xe được trang bị động cơ Evolution V-Twin 883cc làm mát bằng không khí, mang lại mô-men xoắn mạnh mẽ ở dải tua thấp.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Harley-Davidson Iron 883',
+364000000,
+'images/XE7.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+<div class="card"><img src="images/xe8.jpg" width="200" height="300" alt=""/>
+  <div class="card-content">
+  <h3>Yamaha MT-09</h3>
+<p class="price">259.000.000 VNĐ</p>
+
+<button class="btn buy"
+onclick="buyNow(
+'Yamaha MT-09',
+259000000,
+'images/xe8.jpg'
+)">
+Mua
+</button>
+
+<button class="btn detail"
+onclick="showDetail('Yamaha MT-09',
+'images/xe8.jpg',
+'Yamaha MT-09, một đại diện tiêu biểu của dòng naked-bike Hyper Naked từ nhà Yamaha với triết lý thiết kế The Dark Side of Japan.Xe sử dụng động cơ Crossplane 3 xy-lanh (CP3) có dung tích khoảng 890cc trên các phiên bản mới nhất.')">
+Chi Tiết
+</button>
+
+<button class="btn add"
+onclick="addCart(
+'Yamaha MT-09',
+259000000,
+'images/xe8.jpg'
+)">
+Thêm Giỏ
+</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2 id="name"></h2>
+<img id="image">
+<p id="desc"></p>
+<br>
+<button class="btn detail" onclick="closePopup()">Đóng</button>
+</div>
+</div>
+
+<button class="chat-btn" onclick="toggleChat()">🏍</button>
+
+<div class="chatbox" id="chatbox">
+
+<div class="chat-header">
+Motor Bot
+<span onclick="toggleChat()" style="cursor:pointer">✖</span>
+</div>
+
+<div class="chat-body" id="chatBody">
+<div>🏍 Xin chào! Tôi là trợ lý tư vấn xe motor.</div>
+</div>
+
+<div class="chat-input">
+<input type="text" id="msg" placeholder="Nhập tin nhắn...">
+<button onclick="sendMsg()">Gửi</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 MOTOR SHOP - All Rights Reserved
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giỏ Hàng - MOTOR RACING SHOP</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER giống trang danh mục */
+header{
+background:linear-gradient(90deg,#000,#b30000,#000);
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:999;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#ff2d2d;
+text-shadow:0 0 10px red;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff2d2d;
+}
+
+.cart{
+position:relative;
+font-size:15px;
+cursor:pointer;
+}
+
+.badge{
+position:absolute;
+top:-5px;
+right:-10px;
+background:red;
+width:22px;
+height:22px;
+border-radius:50%;
+display:none;
+justify-content:center;
+align-items:center;
+font-size:12px;
+font-weight:bold;
+}
+
+/* BANNER GIỎ HÀNG */
+.cart-banner{
+background:linear-gradient(90deg,#000,#b30000,#000);
+padding:35px 30px;
+text-align:center;
+border-bottom:3px solid #ff2d2d;
+}
+
+.cart-banner h1{
+font-size:36px;
+color:white;
+text-shadow:0 0 12px red;
+}
+
+/* CONTAINER */
+.wrapper{
+flex:1;
+display:flex;
+justify-content:center;
+padding:40px 20px;
+}
+
+.cart-box{
+background:#1b1b1b;
+border:1px solid red;
+border-radius:15px;
+padding:30px;
+width:100%;
+max-width:1000px;
+box-shadow:0 0 25px rgba(255,0,0,0.25);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-bottom:25px;
+}
+
+thead tr{
+background:linear-gradient(90deg,#b30000,#ff2d2d,#b30000);
+}
+
+th{
+padding:14px;
+text-align:center;
+color:white;
+font-size:15px;
+text-transform:uppercase;
+letter-spacing:0.5px;
+}
+
+td{
+padding:14px;
+text-align:center;
+border-bottom:1px solid #333;
+vertical-align:middle;
+}
+
+tbody tr:hover{
+background:#222;
+}
+
+.prod-cell{
+display:flex;
+align-items:center;
+gap:12px;
+text-align:left;
+}
+
+.prod-cell img{
+width:60px;
+height:60px;
+object-fit:cover;
+border-radius:8px;
+border:1px solid #ff2d2d;
+}
+
+.prod-name{
+font-weight:bold;
+color:#ff6b6b;
+}
+
+.qty-control{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+.qty-control button{
+width:28px;
+height:28px;
+border:1px solid #ff2d2d;
+background:#000;
+color:#ff2d2d;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+font-size:16px;
+}
+
+.qty-control button:hover{
+background:#ff2d2d;
+color:white;
+}
+
+.qty-control span{
+min-width:25px;
+font-weight:bold;
+}
+
+.row-total{
+color:#00ff88;
+font-weight:bold;
+}
+
+.remove-btn{
+background:#444;
+color:white;
+border:1px solid #ff2d2d;
+padding:8px 14px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.remove-btn:hover{
+background:#ff2d2d;
+box-shadow:0 0 10px red;
+}
+
+.empty-msg{
+text-align:center;
+padding:40px;
+color:#888;
+font-size:18px;
+}
+
+.total-line{
+font-size:24px;
+font-weight:bold;
+color:#ff2d2d;
+text-shadow:0 0 8px rgba(255,0,0,0.5);
+margin-bottom:25px;
+}
+
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:12px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+font-size:15px;
+transition:0.3s;
+}
+
+.btn-pay{
+background:#00c853;
+color:white;
+}
+
+.btn-pay:hover{
+box-shadow:0 0 15px #00c853;
+}
+
+.btn-shop{
+background:#ff2d2d;
+color:white;
+}
+
+.btn-shop:hover{
+box-shadow:0 0 15px red;
+}
+
+.btn-home{
+background:#333;
+color:white;
+border:1px solid #ff2d2d;
+}
+
+.btn-home:hover{
+background:#ff2d2d;
+}
+
+/* FOOTER */
+footer{
+background:black;
+text-align:center;
+padding:20px;
+border-top:1px solid #ff2d2d;
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="images/logo1.jpg" width="50" height="50" alt=""/>
+<nav>
+  <ul>
+  <li><a href="index.html">Trang Chủ</a></li>
+  <li><a href="gioithieu.html">Giới Thiệu</a></li>
+  <li><a href="danhmucsanpham.html">Danh Mục Sản Phẩm</a></li>
+  <div class="cart">
+  <li><a href="giohang.html">Giỏ Hàng</a></li>
+  <div class="badge" id="badge">0</div>
+  </div>
+  <li><a href="lienhe.html">Liên Hệ</a></li>
+  <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+</header>
+
+<div class="cart-banner">
+<h1>🛒 Giỏ Hàng Của Bạn</h1>
+</div>
+
+<div class="wrapper">
+<div class="cart-box">
+
+<table>
+<thead>
+<tr>
+<th>Sản phẩm</th>
+<th>Giá</th>
+<th>Số lượng</th>
+<th>Tổng</th>
+<th>Hành động</th>
+</tr>
+</thead>
+<tbody id="cartBody">
+</tbody>
+</table>
+
+<div class="total-line">Tổng cộng: <span id="grandTotal">0 đ</span></div>
+
+<div class="actions">
+<button class="btn btn-pay" onclick="checkout()">Thanh toán</button>
+<button class="btn btn-shop" onclick="location.href='danhmucsanpham.html'">Quay lại trang sản phẩm</button>
+<button class="btn btn-home" onclick="location.href='index.html'">Quay lại trang chủ</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 MOTOR SHOP - All Rights Reserved
+</footer>
+
+<script>
+function getCart(){
+return JSON.parse(localStorage.getItem("motorCart")||"[]");
+}
+
+function saveCart(cartArr){
+localStorage.setItem("motorCart", JSON.stringify(cartArr));
+}
+
+function formatVND(n){
+return n.toLocaleString("vi-VN")+" đ";
+}
+
+function updateBadge(){
+let cartArr=getCart();
+let totalQty=cartArr.reduce((s,i)=>s+i.qty,0);
+let badge=document.getElementById("badge");
+if(totalQty>0){
+badge.style.display="flex";
+badge.innerHTML=totalQty;
+}else{
+badge.style.display="none";
+}
+}
+
+function renderCart(){
+let cartArr=getCart();
+let body=document.getElementById("cartBody");
+body.innerHTML="";
+
+if(cartArr.length===0){
+body.innerHTML=`<tr><td colspan="5" class="empty-msg">🏍 Giỏ hàng của bạn đang trống. Hãy chọn vài chiếc xe ngầu nhé!</td></tr>`;
+}else{
+cartArr.forEach((item,index)=>{
+let rowTotal=item.price*item.qty;
+let row=document.createElement("tr");
+row.innerHTML=`
+<td>
+<div class="prod-cell">
+<img src="${item.img}" alt="${item.name}">
+<span class="prod-name">${item.name}</span>
+</div>
+</td>
+<td>${formatVND(item.price)}</td>
+<td>
+<div class="qty-control">
+<button onclick="changeQty(${index},-1)">−</button>
+<span>${item.qty}</span>
+<button onclick="changeQty(${index},1)">+</button>
+</div>
+</td>
+<td class="row-total">${formatVND(rowTotal)}</td>
+<td><button class="remove-btn" onclick="removeItem(${index})">Xóa</button></td>
+`;
+body.appendChild(row);
+});
+}
+
+let grandTotal=cartArr.reduce((s,i)=>s+i.price*i.qty,0);
+document.getElementById("grandTotal").innerHTML=formatVND(grandTotal);
+
+updateBadge();
+}
+
+function changeQty(index,delta){
+let cartArr=getCart();
+cartArr[index].qty+=delta;
+if(cartArr[index].qty<1){
+cartArr.splice(index,1);
+}
+saveCart(cartArr);
+renderCart();
+}
+
+function removeItem(index){
+let cartArr=getCart();
+cartArr.splice(index,1);
+saveCart(cartArr);
+renderCart();
+}
+
+function checkout(){
+let cartArr=getCart();
+if(cartArr.length===0){
+alert("🏍 Giỏ hàng của bạn đang trống!");
+return;
+}
+alert("🎉 Thanh toán thành công! Cảm ơn bạn đã ủng hộ MOTOR SHOP.");
+saveCart([]);
+renderCart();
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

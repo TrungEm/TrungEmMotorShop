@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giới Thiệu - TRUNGEM MOTOR</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:white;
+}
+
+/* Header */
+header{
+background:#000;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:3px solid red;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:60px;
+height:60px;
+border-radius:50%;
+}
+
+.logo h2{
+color:red;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:red;
+}
+
+/* Counter */
+.counter{
+background:#222;
+padding:10px;
+text-align:center;
+font-size:18px;
+}
+
+/* Banner */
+.banner{
+height:400px;
+background:url("images/temma.jpg");
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.banner h1{
+font-size:60px;
+text-shadow:0 0 15px red;
+}
+
+/* Content */
+.container{
+width:90%;
+max-width:1200px;
+margin:40px auto;
+}
+
+.section{
+background:#222;
+padding:25px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.section h2{
+color:red;
+margin-bottom:15px;
+}
+
+.section p{
+line-height:1.8;
+}
+
+/* Chatbot */
+.chat-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:70px;
+height:70px;
+background:red;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+cursor:pointer;
+z-index:999;
+}
+
+.chat-box{
+display:none;
+position:fixed;
+right:20px;
+bottom:100px;
+width:380px;
+height:520px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 15px black;
+z-index:1000;
+}
+
+.chat-header{
+background:red;
+color:white;
+padding:15px;
+font-weight:bold;
+}
+
+.chat-body{
+height:400px;
+overflow-y:auto;
+padding:10px;
+color:black;
+}
+
+.bot,.user{
+padding:10px;
+margin:5px;
+border-radius:8px;
+}
+
+.bot{
+background:#eee;
+}
+
+.user{
+background:#ffd9d9;
+text-align:right;
+}
+
+.chat-input{
+display:flex;
+}
+
+.chat-input input{
+flex:1;
+padding:10px;
+border:none;
+}
+
+.chat-input button{
+width:80px;
+background:red;
+color:white;
+border:none;
+}
+
+/* Footer */
+footer{
+background:#000;
+padding:20px;
+text-align:center;
+border-top:3px solid red;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo"><img src="images/logo1.jpg" width="746" height="767" alt=""/>
+  <h2>TRUNGEM MOTOR</h2>
+</div>
+
+<nav>
+<a href="index.html">Trang Chủ</a>
+<a href="gioithieu.html">Giới Thiệu</a>
+<a href="danhmucsanpham.html">Danh Mục Sản Phẩm</a>
+<a href="giohang.html">Giỏ Hàng</a>
+<a href="lienhe.html">Liên Hệ</a>
+<a href="login.html">Login</a>
+</nav>
+
+</header>
+<section class="banner">
+<h1>TRUNGEM MOTOR</h1>
+</section>
+
+<div class="container">
+
+<div class="section">
+<h2>🏍 Giới Thiệu Cửa Hàng</h2>
+
+<p>
+TRUNGEM MOTOR là website chuyên kinh doanh các dòng xe motor thể thao,
+superbike và xe đua cao cấp chính hãng.
+Chúng tôi cung cấp các mẫu xe nổi tiếng như Yamaha R1,
+Ducati Panigale V4, BMW S1000RR, Kawasaki H2R cùng nhiều phụ kiện chất lượng cao.
+</p>
+
+</div>
+
+<div class="section">
+<h2>🎯 Sứ Mệnh</h2>
+
+<p>
+Mang đến cho khách hàng những chiếc xe motor chất lượng,
+giá cả hợp lý cùng dịch vụ chăm sóc khách hàng chuyên nghiệp.
+</p>
+</div>
+
+<div class="section">
+<h2>⭐ Điểm Nổi Bật</h2>
+
+<p>
+✔ Xe chính hãng 100%<br>
+✔ Bảo hành dài hạn<br>
+✔ Hỗ trợ trả góp<br>
+✔ Nhiều chương trình khuyến mãi<br>
+✔ Đội ngũ tư vấn chuyên nghiệp
+</p>
+</div>
+
+</div>
+
+<!-- Chatbot -->
+
+<div class="chat-btn" onclick="toggleChat()">🏍</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="chat-header">
+🏁 MOTOR RACING AI BOT
+</div>
+
+<div class="chat-body" id="chatBody">
+
+<div class="bot">
+Xin chào 👋<br><br>
+Tôi có thể tư vấn:
+<br>🏍 Xe đua motor
+<br>🏁 MotoGP
+<br>💰 Giá xe
+<br>⚡ Tốc độ xe
+<br>🛠 Độ xe
+<br>🔧 Bảo dưỡng
+<br>🎁 Khuyến mãi
+</div>
+
+</div>
+
+<div class="chat-input">
+<input type="text" id="message" placeholder="Nhập câu hỏi...">
+<button onclick="sendMessage()">Gửi</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 TRUNGEM MOTOR
+</footer>
+
+<script>
+
+/* Đếm lượt truy cập */
+let visit = localStorage.getItem("visit");
+visit = visit ? parseInt(visit)+1 : 1;
+localStorage.setItem("visit", visit);
+document.getElementById("visitCount").innerHTML = visit;
+
+/* Chatbot */
+function toggleChat(){
+let box=document.getElementById("chatBox");
+box.style.display = box.style.display==="block" ? "none" : "block";
+}
+
+function sendMessage(){
+
+let input=document.getElementById("message");
+let text=input.value.toLowerCase();
+
+if(text=="") return;
+
+let body=document.getElementById("chatBody");
+
+body.innerHTML += `<div class="user">${text}</div>`;
+
+let reply="";
+
+if(text.includes("yamaha"))
+reply="🏍 Yamaha R1 sở hữu động cơ 998cc và công suất hơn 200 mã lực.";
+
+else if(text.includes("ducati"))
+reply="🔥 Ducati Panigale V4 là mẫu superbike nổi tiếng của Ý.";
+
+else if(text.includes("bmw"))
+reply="⚡ BMW S1000RR được trang bị nhiều công nghệ hỗ trợ lái hiện đại.";
+
+else if(text.includes("h2r"))
+reply="🚀 Kawasaki H2R có thể đạt tốc độ hơn 400 km/h.";
+
+else if(text.includes("giá"))
+reply="💰 Giá xe motor tại cửa hàng từ 200 triệu đến hơn 2 tỷ đồng.";
+
+else if(text.includes("khuyến mãi"))
+reply="🎁 Hiện đang có nhiều chương trình giảm giá và quà tặng.";
+
+else if(text.includes("trả góp"))
+reply="🏦 Hỗ trợ trả góp với nhiều ngân hàng và công ty tài chính.";
+
+else
+reply="🤖 Tôi có thể tư vấn về xe motor, giá xe, tốc độ, bảo dưỡng và khuyến mãi.";
+
+body.innerHTML += `<div class="bot">${reply}</div>`;
+body.scrollTop = body.scrollHeight;
+
+input.value="";
+}
+
+</script>
+
+</body>
+</html>
+```
+
